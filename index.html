@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多益550分商用英語練習</title>
+    <style>
+        /* styles.css */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .question {
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>多益550分商用英語練習</h1>
+        <div id="quiz">
+            <div class="question">
+                <p>1. Which sentence is correct?</p>
+                <label><input type="radio" name="q1" value="a"> She going to the store.</label><br>
+                <label><input type="radio" name="q1" value="b"> She is going to the store.</label><br>
+                <label><input type="radio" name="q1" value="c"> She are going to the store.</label><br>
+            </div>
+
+            <div class="question">
+                <p>2. Choose the correct form:</p>
+                <label><input type="radio" name="q2" value="a"> I has a meeting at 3 PM.</label><br>
+                <label><input type="radio" name="q2" value="b"> I have a meeting at 3 PM.</label><br>
+                <label><input type="radio" name="q2" value="c"> I had a meeting at 3 PM.</label><br>
+            </div>
+
+            <button onclick="submitQuiz()">提交答案</button>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // script.js
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 2; // 可以根據題數修改
+
+            // 題目1：正確答案是 'b'
+            const q1Answer = document.querySelector('input[name="q1"]:checked');
+            if (q1Answer && q1Answer.value === "b") {
+                score++;
+            }
+
+            // 題目2：正確答案是 'b'
+            const q2Answer = document.querySelector('input[name="q2"]:checked');
+            if (q2Answer && q2Answer.value === "b") {
+                score++;
+            }
+
+            // 顯示批改結果
+            const resultElement = document.getElementById("result");
+            if (score === totalQuestions) {
+                resultElement.textContent = "恭喜！你答對了所有題目！";
+                resultElement.style.color = "green";
+            } else {
+                resultElement.textContent = `你答對了 ${score} 題，共 ${totalQuestions}
